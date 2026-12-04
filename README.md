@@ -1,0 +1,17 @@
+# everything-pos (Vibeclones mirror)
+
+Builds of the **pos** app from Puter's [Everything](https://github.com/HeyPuter/everything) project (MIT) that need no account. Puter's own copy asks you to sign in; these save everything in your browser instead.
+
+- Latest: `/everything-pos/latest/`
+- A specific snapshot: `/everything-pos/v<snapshot>/`
+- Snapshot list: `/everything-pos/versions.json`
+
+The code is Puter's, built with the app's own vite build, with these differences:
+
+- Pages load [`scripts/puter-local.js`](scripts/puter-local.js), a stand-in for Puter's SDK, instead of the SDK. Files and key-value data are saved in the browser (IndexedDB). AI, email, publishing, sharing and Puter's server code are not available.
+- Pictures the app asks for at the site root point into the copy.
+- A one-time notice says that data stays in the browser.
+
+Clearing the site data of vibeclones.github.io erases what you saved here.
+
+Upstream doesn't publish releases or version numbers, so each snapshot is named after the date and short hash of an upstream commit that touched `src/pos`. These are not official releases. A scheduled workflow builds a new snapshot when the app changes upstream; older ones are built on request.
